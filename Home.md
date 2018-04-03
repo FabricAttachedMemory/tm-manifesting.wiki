@@ -1,6 +1,19 @@
 #### TM-Manifesting API
 
- Tm-Manifesting is a tool\mechanism of creating customized Linux Filesystem images which can be boot via PXE, USB and etc. One main purpose of this API is to boot nodes over PXE in automated fashion. The goal on the user side is to use manifesting command line tool (or any other means of inteructiong with API, e.g. curl, rest api clients...) to upload a Manifest and bind it to a Node. Behind the scene, API will perform necessary operations to generate a Filesystem image, modify it and place on the right location (TFTP on the manifesting server) for Nodes to pick up over PXE.
+ Tm-manifesting is a Linux application that provides automated mechanism of creating Debian based filesystem images and configuration automation for the PXE/TFTP server configuration to enable network booting of a single or a multi-node cluster.
+
+#### Usecase and problem Manifesting tries to solve
+
+A primary usecase for tm-manifesting is to boot [[MDC (Memory Driven Computing)|https://news.hpe.com/memory-driven-computing-explained/]] systems that has the following problems to consider in attempt to boot it with Linux OS:
+
+ * no Hard Drive - only RAM. Thus, a standard Debian ISO would not work. Installer must learn how to stay in memory and not mount itself to HDD.
+
+ * MDC system might be located miles away from a user. Thus, Network Booting is the primary way of booting a system.
+
+ * A MDC system is divided into N >= 1 nodes that needs to be booted. Thus, need an automation mechanism to build many images and boot many nodes at once.
+
+   Manifesting was created to solve those problems. It can generate two types of images: [[CPIO|https://en.wikipedia.org/wiki/Cpio]] and [[ESP(or EFI partition)|https://wiki.archlinux.org/index.php/EFI_System_Partition]], with a free bonus raw "chroot" environment for troubleshoot and testing (and whoknows what else).
+
 
 #### Architecture Overview
 
@@ -54,5 +67,5 @@ Full configuration of networking piece (including dnsmasq config) can be found u
 
 
 #### References:
-
+  - [[More on CPIO, ramfs, rootfs and initramfs to help understand why you need it to boot over network.|https://www.kernel.org/doc/Documentation/filesystems/ramfs-rootfs-initramfs.txt]]
   - [What is network booting (PXE)](http://www.howtogeek.com/57601/what-is-network-booting-pxe-and-how-can-you-use-it/)
