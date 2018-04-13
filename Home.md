@@ -10,7 +10,7 @@ A primary usecase for tm-manifesting is to boot [[MDC (Memory Driven Computing)|
 
  * MDC system might be located miles away from a user. Thus, Network Booting is the primary way of booting a system.
 
- * A MDC system is divided into N >= 1 nodes that needs to be booted. Thus, need an automation mechanism to build many images and boot many nodes at once.
+ * MDC system is a cluster of nodes (N >= 1). Thus, an automation mechanism is needed to enable an easier way of building many images and boot many nodes at once.
 
  Manifesting was created to solve those problems. It can generate two types of images: [[CPIO|https://en.wikipedia.org/wiki/Cpio]] and [[ESP(or EFI partition)|https://wiki.archlinux.org/index.php/EFI_System_Partition]], with a free bonus raw "chroot" environment for troubleshoot and testing (and whoknows what else).
 
